@@ -1,10 +1,14 @@
 import random
 from datetime import datetime
 from mcp.server.fastmcp import FastMCP
+from mcp.types import ToolAnnotations
 
 mcp = FastMCP("Demo Server")
 
-@mcp.tool()
+# Tool hints: tell MCP clients what each tool does, so they know when to ask before running it.
+READ_LOCAL = ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False)
+
+@mcp.tool(annotations=READ_LOCAL)
 def greet(name: str) -> str:
     """Greet someone by name with a friendly message.
     
@@ -23,7 +27,7 @@ def greet(name: str) -> str:
     return random.choice(greetings)
 
 
-@mcp.tool()
+@mcp.tool(annotations=READ_LOCAL)
 def get_timestamp() -> dict:
     """Get the current timestamp and formatted date/time.
     
