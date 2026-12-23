@@ -16,7 +16,7 @@ dependencies = [
 
 [project.urls]
 Homepage = "https://github.com/eshitakundu/demo-mcp-server"
-Repository = "https://github.com/ehsitakundu/demo-mcp-server"
+Repository = "https://github.com/eshitakundu/demo-mcp-server"
 Issues = "https://github.com/eshitakundu/demo-mcp-server/issues"
 
 [build-system]
